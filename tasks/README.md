@@ -7,6 +7,7 @@ Ideas y funcionalidades que queremos agregar a la app, una por archivo. No es un
 | Task | Prioridad | Status |
 | --- | --- | --- |
 | [Tareas recurrentes](tareas-recurrentes.md) | 1 | Implementada |
+| [Posponer a la siguiente ejecución](posponer.md) | 1 | Pendiente |
 | [Subtareas](subtareas.md) | 2 | Pendiente |
 | [Gestos en las tareas](gestos.md) | 3 | Implementada |
 | [Agrupar por prioridad](agrupar-por-prioridad.md) | 4 | Implementada |
