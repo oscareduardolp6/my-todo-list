@@ -14,7 +14,7 @@ src/shared/       fp/ · domain/ · infrastructure/ · ui/      ← lo importa c
 src/features/<f>/ domain/ · application/ · infrastructure/ · store/ · ui/{components,containers}
 ```
 
-Features: `tasks`, `projects`, `views` (Hoy/Semana/Próximas, solo lectura), `reports` (solo lectura), `settings`.
+Features: `tasks`, `projects`, `views` (Hoy/Semana/Próximas, solo lectura), `plan` (Mi día), `reports` (solo lectura), `settings`.
 
 Reglas:
 
@@ -29,6 +29,7 @@ Reglas:
 - **Fechas de calendario = `YYYY-MM-DD` local** (`DateKey`, `shared/domain/dates.ts`), no timestamps: "22 de octubre" significa lo mismo en cualquier zona. Los instantes reales (`createdAt`, `completedAt`) sí son epoch ms.
 - **El día puede arrancar después de medianoche** (`settings.dayStartHour`, 0–6): "hoy" es `toDayKey(clock(), dayStartHour)`, no `toDateKey`. `store.today` y `dayNow()` ya lo aplican; `completedOn` se guarda con ese día. No uses `toDateKey(Date.now())` para decidir "hoy".
 - **`scheduledFor` vs `deadline`:** reagendar cambia solo `scheduledFor` (y suma a `rescheduleCount`); `deadline` no se toca nunca. Día efectivo = `scheduledFor ?? deadline` (`effectiveDate`).
+- **Mi día (`plan`) guarda el orden aparte de la tarea:** un documento por día (`todo/{uid}/dayPlans/{DateKey}`, `taskIds` en orden). Las demás vistas siguen ordenando por prioridad y nunca lo leen. Los ids que ya no aplican (completada, reagendada, borrada) se ignoran y se limpian al siguiente reordenamiento; las tareas sin lugar van al final por antigüedad. No entra en el respaldo.
 - **Reportes** se basan en `completedOn` (día local en que se marcó hecha), no en la fecha agendada.
 - **Deshacer = restaurar el snapshot previo completo** (`restoreTask`), sirve para completar y para borrar. El toast se publica *antes* de esperar a Firestore (optimista): offline, las promesas de escritura no resuelven hasta reconectar y no debe bloquear el deshacer.
 - **Firestore:** un documento por tarea en `todo/{uid}/tasks/{id}` (no un blob como Hilo) + caché persistente multi-pestaña (`shared/infrastructure/firebase.ts`). Los listeners reflejan las escrituras locales al instante. Las reglas (`firestore.rules`) son la unión de Hilo + esta app porque el proyecto se comparte.

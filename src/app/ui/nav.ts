@@ -1,4 +1,4 @@
-import { BarChart3, CalendarDays, CalendarRange, FolderKanban, Settings, Sun } from 'lucide-react';
+import { BarChart3, CalendarDays, CalendarRange, FolderKanban, ListOrdered, Settings, Sun } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { Route } from '../router';
 
@@ -7,6 +7,7 @@ export type NavItem = { readonly label: string; readonly icon: LucideIcon; reado
 /** Vistas de tiempo: las que van arriba en el sidebar. */
 export const TIME_NAV: readonly NavItem[] = [
   { label: 'Hoy', icon: Sun, route: { name: 'today' } },
+  { label: 'Mi día', icon: ListOrdered, route: { name: 'plan' } },
   { label: 'Semana', icon: CalendarRange, route: { name: 'week' } },
   { label: 'Próximas', icon: CalendarDays, route: { name: 'upcoming' } },
 ];
@@ -18,6 +19,7 @@ export const SETTINGS_NAV: NavItem = { label: 'Ajustes', icon: Settings, route: 
 export const BOTTOM_NAV: readonly NavItem[] = [
   TIME_NAV[0] as NavItem,
   TIME_NAV[1] as NavItem,
+  TIME_NAV[2] as NavItem,
   { label: 'Proyectos', icon: FolderKanban, route: { name: 'projects' } },
   REPORTS_NAV,
   SETTINGS_NAV,

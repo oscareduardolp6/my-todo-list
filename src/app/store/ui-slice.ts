@@ -31,6 +31,8 @@ export type UiSlice = {
   projectEditor: ProjectEditorState | null;
   /** Tarea cuyo selector de fecha (reagendar) está abierto. */
   rescheduleTaskId: string | null;
+  /** Día que se organiza en Mi día; `null` = hoy. Se limpia al salir de esa vista. */
+  planDay: DateKey | null;
   searchOpen: boolean;
   shortcutsOpen: boolean;
   /** El día de calendario de ESTE instante según el ajuste de inicio del día (no el `today` cacheado). */
@@ -44,6 +46,7 @@ export type UiSlice = {
   closeProjectEditor: () => void;
   openReschedule: (taskId: string) => void;
   closeReschedule: () => void;
+  setPlanDay: (day: DateKey | null) => void;
   openSearch: () => void;
   closeSearch: () => void;
   openShortcuts: () => void;
@@ -60,6 +63,7 @@ export const createUiSlice =
     taskEditor: null,
     projectEditor: null,
     rescheduleTaskId: null,
+    planDay: null,
     searchOpen: false,
     shortcutsOpen: false,
     dayNow: () => toDayKey(deps.clock(), get().settings.dayStartHour),
@@ -76,6 +80,7 @@ export const createUiSlice =
     closeProjectEditor: () => set({ projectEditor: null }),
     openReschedule: (rescheduleTaskId) => set({ rescheduleTaskId }),
     closeReschedule: () => set({ rescheduleTaskId: null }),
+    setPlanDay: (planDay) => set({ planDay }),
     openSearch: () => set({ searchOpen: true }),
     closeSearch: () => set({ searchOpen: false }),
     openShortcuts: () => set({ shortcutsOpen: true }),

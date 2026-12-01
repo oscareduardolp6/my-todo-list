@@ -15,6 +15,7 @@ Ideas y funcionalidades que queremos agregar a la app, una por archivo. No es un
 | [Búsqueda de tareas](busqueda.md) | 6 | Implementada |
 | [Reagendar desde la vista de lista](reagendar-desde-lista.md) | 7 | Implementada |
 | [Tiempo extra al final del día](tiempo-extra-fin-de-dia.md) | 8 | Implementada |
+| [Mi día: organizar las tareas de un día](mi-dia.md) | 9 | Implementada |
 
 ## Formato
 

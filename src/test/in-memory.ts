@@ -3,6 +3,8 @@
    de forma síncrona). Sirven en test y son la prueba de que el resto del código
    no sabe qué hay detrás de los puertos. */
 
+import type { DayPlanRepository } from '../features/plan/domain/ports';
+import type { DayPlan } from '../features/plan/domain/day-plan';
 import type { ProjectRepository } from '../features/projects/domain/ports';
 import type { Project } from '../features/projects/domain/project';
 import type { SettingsRepository } from '../features/settings/domain/ports';
@@ -79,5 +81,15 @@ export const createInMemorySettingsRepository = (initial: Settings = DEFAULT_SET
       value = settings;
       listeners.forEach((l) => l(value));
     },
+  };
+};
+
+export type InMemoryDayPlanRepository = DayPlanRepository & { snapshot: () => DayPlan[] };
+export const createInMemoryDayPlanRepository = (initial: readonly DayPlan[] = []): InMemoryDayPlanRepository => {
+  const store = createStore(initial);
+  return {
+    snapshot: store.snapshot,
+    subscribe: (onData) => store.subscribe(onData),
+    save: async (plan) => store.put(plan),
   };
 };

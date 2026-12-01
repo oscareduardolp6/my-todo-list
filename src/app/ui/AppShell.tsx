@@ -1,3 +1,4 @@
+import { PlanPage } from '../../features/plan/ui/containers/PlanPage';
 import { ProjectEditorContainer } from '../../features/projects/ui/containers/ProjectEditorContainer';
 import { ProjectPage } from '../../features/projects/ui/containers/ProjectPage';
 import { ProjectsPage } from '../../features/projects/ui/containers/ProjectsPage';
@@ -25,6 +26,8 @@ function ActivePage({ route }: { route: Route }) {
   switch (route.name) {
     case 'today':
       return <TodayPage />;
+    case 'plan':
+      return <PlanPage />;
     case 'week':
       return <WeekPage />;
     case 'upcoming':

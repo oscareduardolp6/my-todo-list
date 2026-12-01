@@ -7,6 +7,7 @@ import { INBOX_ID } from '../features/projects/domain/project';
 
 export type Route =
   | { readonly name: 'today' }
+  | { readonly name: 'plan' }
   | { readonly name: 'week' }
   | { readonly name: 'upcoming' }
   | { readonly name: 'projects' }
@@ -19,6 +20,8 @@ export const DEFAULT_ROUTE: Route = { name: 'today' };
 export const parseRoute = (hash: string): Route => {
   const [, first = '', second = ''] = hash.replace(/^#/, '').split('/');
   switch (first) {
+    case 'organizar':
+      return { name: 'plan' };
     case 'semana':
       return { name: 'week' };
     case 'proximas':
@@ -40,6 +43,8 @@ export const formatRoute = (route: Route): string => {
   switch (route.name) {
     case 'today':
       return '#/hoy';
+    case 'plan':
+      return '#/organizar';
     case 'week':
       return '#/semana';
     case 'upcoming':

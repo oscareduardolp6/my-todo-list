@@ -2,6 +2,7 @@
    `features/<f>/store/` aportan solo ACCIONES sobre estos campos. */
 
 import type { StateCreator } from 'zustand';
+import type { DayPlan } from '../../features/plan/domain/day-plan';
 import type { Project } from '../../features/projects/domain/project';
 import { DEFAULT_SETTINGS } from '../../features/settings/domain/settings';
 import type { Settings } from '../../features/settings/domain/settings';
@@ -18,6 +19,8 @@ export type DataSlice = {
   /** Solo los del usuario; la bandeja de entrada es virtual (`withInbox`). */
   projects: Project[];
   settings: Settings;
+  /** Orden elegido por día en Mi día; no afecta a ninguna otra vista. */
+  dayPlans: DayPlan[];
   /** Cada colección marca cuándo llegó su primer snapshot. */
   loaded: { tasks: boolean; projects: boolean; settings: boolean };
   syncError: string | null;
@@ -31,6 +34,7 @@ export const createDataSlice =
     tasks: [],
     projects: [],
     settings: DEFAULT_SETTINGS,
+    dayPlans: [],
     loaded: { tasks: false, projects: false, settings: false },
     syncError: null,
     startSync: () =>
@@ -42,6 +46,7 @@ export const createDataSlice =
             set((s) => ({ settings, loaded: { ...s.loaded, settings: true } }));
             get().refreshToday();
           },
+          onDayPlans: (dayPlans) => set({ dayPlans }),
           onError: (error) => {
             set({ syncError: messageFor(error) });
             get().pushToast({ message: 'Sin conexión con el servidor. Trabajando con los datos guardados.', kind: 'error' });

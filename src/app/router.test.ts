@@ -4,6 +4,7 @@ import type { Route } from './router';
 describe('router', () => {
   const routes: Route[] = [
     { name: 'today' },
+    { name: 'plan' },
     { name: 'week' },
     { name: 'upcoming' },
     { name: 'projects' },
